@@ -50,7 +50,7 @@ Etiquetas: Ana, trama A
 | ⌘/Ctrl + D | Duplicar |
 | ⌘/Ctrl + A | Seleccionar todo |
 | Supr / ⌫ | Eliminar selección |
-| Espacio + arrastrar, botón central | Desplazar la pizarra |
+| Arrastrar con el botón derecho, Espacio + arrastrar, botón central | Desplazar la pizarra |
 | Rueda / dos dedos | Desplazar · con ⌘/Ctrl o pellizco: zoom |
 | Arrastrar en vacío · ⇧/⌘ + clic | Selección por área · añadir a la selección |
 | N | Nueva escena |

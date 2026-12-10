@@ -307,7 +307,7 @@ export function Board() {
   const boards = useMemo(() => allBoards(project).filter((b) => b.id !== board), [project.seasons, board])
 
   return (
-    <div className="board" ref={wrap} onDoubleClick={onDoubleClick} onMouseMove={(e) => { mouse.current = { x: e.clientX, y: e.clientY } }}>
+    <div className="board" ref={wrap} onDoubleClick={onDoubleClick} onContextMenu={(e) => e.preventDefault()} onMouseMove={(e) => { mouse.current = { x: e.clientX, y: e.clientY } }}>
       <ReactFlow
         nodes={nodes} edges={edges} nodeTypes={nodeTypes}
         onNodesChange={onNodesChange} onEdgesChange={onEdgesChange} onConnect={onConnect}
@@ -318,7 +318,7 @@ export function Board() {
         onMoveEnd={(_, v) => viewports.set(board, v)}
         connectionMode={ConnectionMode.Loose}
         defaultEdgeOptions={{ markerEnd: { type: MarkerType.ArrowClosed } }}
-        selectionOnDrag panOnDrag={[1]} panOnScroll zoomOnPinch zoomOnDoubleClick={false}
+        selectionOnDrag panOnDrag={[1, 2]} panOnScroll zoomOnPinch zoomOnDoubleClick={false}
         zoomActivationKeyCode={isMac ? 'Meta' : 'Control'} multiSelectionKeyCode={isMac ? ['Meta', 'Shift'] : ['Control', 'Shift']}
         deleteKeyCode={null} selectionKeyCode={null}
         snapToGrid={settings.snap} snapGrid={[20, 20]}
