@@ -24,6 +24,19 @@ Funciona entera en el navegador. No hay cuentas, servidores ni base de datos rem
 
 **Escaleta.** Lista en orden narrativo con el contenido completo. Se reordena arrastrando (también entre episodios en la vista de temporada). El orden se guarda explícitamente en cada tarjeta; «Ordenar según la pizarra» lo recalcula a partir de la posición (por filas o por columnas). «Numerar escenas» escribe los números según ese orden. Exporta a TXT, Markdown y PDF (el PDF usa el diálogo de impresión del navegador: «Guardar como PDF»).
 
+**Importar una escaleta en texto.** En la vista Escaleta, «Importar escaleta» acepta texto pegado o un archivo `.txt`/`.md` y crea las tarjetas en el mismo orden, a la derecha de lo que ya haya. Los títulos con `#` (actos, secuencias) se convierten en contenedores; en la pizarra de una temporada, cada `#` se convierte en un episodio nuevo. Entiende escenas con encabezado `INT./EXT.`, numeradas («12.», «Escena 12:»), beats (`◆ Nombre`), líneas `Etiquetas: a, b` y también las exportaciones TXT y MD de la propia app. Si no reconoce ninguna escena, toma cada párrafo como una. El botón «Copiar instrucciones para ChatGPT» copia un texto que puedes pegar en ChatGPT junto a tu escaleta: lo que te devuelva se pega directamente aquí.
+
+Formato:
+
+```
+# Acto 1
+## 1. INT. CASA DE ANA – NOCHE — La llegada
+Ana entra empapada. Nadie la mira.
+Etiquetas: Ana, trama A
+
+◆ Detonante
+```
+
 **Interfaz.** Español e inglés, modo claro/oscuro/sistema, barra lateral plegable, modo concentración que oculta toda la interfaz.
 
 **Demo.** La primera vez se crea «El faro de las once (demo)», un proyecto ficticio. Se puede borrar sin afectar a nada; el botón «Proyecto de demostración» crea otro cuando quieras.
@@ -113,6 +126,7 @@ React 19 + TypeScript + Vite. Sin router ni backend.
 | `src/db.ts` | IndexedDB (Dexie), validación, importación y exportación |
 | `src/Board.tsx`, `src/nodes.tsx` | Pizarra (React Flow) y tipos de tarjeta |
 | `src/Outline.tsx`, `src/exporters.ts` | Escaleta y exportación TXT/MD |
+| `src/outlineParser.ts`, `src/ImportOutline.tsx` | Importar una escaleta en texto |
 | `src/Panel.tsx`, `src/Sidebar.tsx`, `src/Editor.tsx`, `src/Home.tsx` | Interfaz |
 | `src/i18n.ts` | Textos en español e inglés (incluida la demo) |
 

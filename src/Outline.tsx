@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { ArrowDownWideNarrow, ArrowRightLeft, FileDown, FileText, GripVertical, Hash, Printer } from 'lucide-react'
+import { ArrowDownWideNarrow, ArrowRightLeft, FileDown, FileText, GripVertical, Hash, Printer, Upload } from 'lucide-react'
+import { ImportOutline } from './ImportOutline'
 import { boardName, moveCard, numberScenes, orderFromLayout, outlineGroups } from './model'
 import { update, useStore } from './store'
 import { useT } from './i18n'
@@ -16,6 +17,7 @@ export function Outline() {
   const filter = useStore((s) => s.filter)
   const [drag, setDrag] = useState<string | null>(null)
   const [over, setOver] = useState<{ id: string; after: boolean } | null>(null)
+  const [importing, setImporting] = useState(false)
   const groups = outlineGroups(project, board)
   const boards = groups.map((g) => g.board)
   const name = fileSafe(boardName(project, board))
@@ -38,6 +40,8 @@ export function Outline() {
       <header className="outline-head no-print">
         <h1>{boardName(project, board)} <span className="muted small">{t('outline.count', { n: total })}</span></h1>
         <div className="outline-tools">
+          <button className="btn tiny" onClick={() => setImporting(true)}><Upload size={14} /> {t('import.button')}</button>
+          <span className="sep" />
           <Menu icon={<ArrowDownWideNarrow size={16} />} label={t('outline.fromLayout')}>
             <div className="menu-list">
               <p className="muted small">{t('outline.fromLayoutHint')}</p>
@@ -94,6 +98,7 @@ export function Outline() {
         </section>
       ))}
       {total === 0 && <p className="muted outline-empty no-print"><ArrowRightLeft size={14} /> {t('outline.hint')}</p>}
+      {importing && <ImportOutline onClose={() => setImporting(false)} />}
     </div>
   )
 }
