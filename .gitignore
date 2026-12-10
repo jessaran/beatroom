@@ -1,0 +1,7 @@
+node_modules
+dist
+.DS_Store
+# Never commit your projects: exported boards and backups stay on your machine.
+*.beatroom.json
+beatroom-backup-*.json
+*.tsbuildinfo

@@ -1,0 +1,59 @@
+export const SCHEMA = 1
+
+export const COLORS = ['yellow', 'blue', 'green', 'pink', 'purple', 'gray', 'orange', 'red', 'teal', 'white'] as const
+export type ColorKey = (typeof COLORS)[number]
+
+export const EL_TYPES = ['scene', 'beat', 'note', 'heading', 'frame', 'divider'] as const
+export type ElType = (typeof EL_TYPES)[number]
+
+/** Types that live in the narrative order (outline). */
+export const isStory = (t: ElType) => t === 'scene' || t === 'beat'
+
+export interface El {
+  id: string
+  type: ElType
+  /** Board id: 'main' (film), a season id or an episode id. */
+  board: string
+  x: number
+  y: number
+  w: number
+  h?: number
+  color: ColorKey
+  num?: string
+  slug?: string
+  title?: string
+  body?: string
+  tags?: string[]
+  expanded?: boolean
+  /** Explicit narrative order inside its board (scene/beat only). */
+  order?: number
+}
+
+export interface Link {
+  id: string
+  board: string
+  source: string
+  target: string
+  sourceHandle?: string | null
+  targetHandle?: string | null
+}
+
+export interface Episode { id: string; name: string }
+export interface Season { id: string; name: string; episodes: Episode[] }
+
+export interface Project {
+  schema: number
+  id: string
+  name: string
+  mode: 'film' | 'series'
+  createdAt: number
+  updatedAt: number
+  openedAt: number
+  legend: Record<ColorKey, string>
+  seasons: Season[]
+  els: El[]
+  links: Link[]
+  settings: { snap: boolean; minimap: boolean; lastBoard?: string }
+}
+
+export const MAIN = 'main'
