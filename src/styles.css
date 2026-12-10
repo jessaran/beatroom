@@ -147,7 +147,10 @@ kbd { font-family: inherit; font-size: 12px; padding: 2px 6px; border: 1px solid
 .swatch.sm { width: 18px; height: 18px; border-radius: 5px; flex: none; }
 
 /* ---------- board ---------- */
-.board { position: absolute; inset: 0; }
+.board { position: absolute; inset: 0; -webkit-touch-callout: none; }
+.react-flow__pane, .react-flow__node { -webkit-user-select: none; user-select: none; }
+.react-flow__node :is(input, textarea, [contenteditable]) { -webkit-user-select: text; user-select: text; }
+html, body { overscroll-behavior: none; touch-action: manipulation; }
 .react-flow { --xy-background-color: var(--canvas); --xy-edge-stroke: var(--edge); --xy-edge-stroke-selected: var(--accent); --xy-selection-background-color: color-mix(in srgb, var(--accent) 8%, transparent); --xy-selection-border: 1px solid var(--accent); --xy-handle-background-color: var(--accent); --xy-handle-border-color: var(--panel); --xy-resize-background-color: var(--accent); --xy-minimap-background-color: var(--panel); }
 .react-flow__edge-path { stroke-width: 1.6; }
 .react-flow__edge.selected .react-flow__edge-path { stroke-width: 2.4; }

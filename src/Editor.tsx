@@ -86,7 +86,7 @@ function Help({ onClose }: { onClose: () => void }) {
       <div className="modal help" tabIndex={-1} ref={(el) => el?.focus()} onKeyDown={(e) => e.key === 'Escape' && onClose()}>
         <h2>{t('help.title')}</h2>
         <dl className="keys">{rows.map(([k, v]) => <div key={k + v}><dt><kbd>{k}</kbd></dt><dd>{v}</dd></div>)}</dl>
-        <p className="muted small">{t('help.note')}</p>
+        <p className="muted small">{t('help.touch')}. {t('help.note')}</p>
         <div className="modal-foot"><button className="btn primary" onClick={onClose}>OK</button></div>
       </div>
     </div>

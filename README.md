@@ -51,6 +51,7 @@ Etiquetas: Ana, trama A
 | ⌘/Ctrl + A | Seleccionar todo |
 | Supr / ⌫ | Eliminar selección |
 | Arrastrar con el botón derecho, Espacio + arrastrar, botón central | Desplazar la pizarra |
+| iPad: un dedo / pellizcar / doble toque | Desplazar / zoom / crear o editar tarjeta. El botón «Seleccionar por área» activa la selección con el dedo |
 | Rueda / dos dedos | Desplazar · con ⌘/Ctrl o pellizco: zoom |
 | Arrastrar en vacío · ⇧/⌘ + clic | Selección por área · añadir a la selección |
 | N | Nueva escena |

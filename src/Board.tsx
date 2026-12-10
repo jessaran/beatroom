@@ -7,7 +7,7 @@ import {
   AlignCenterHorizontal, AlignCenterVertical, AlignEndHorizontal, AlignEndVertical, AlignHorizontalSpaceAround,
   AlignStartHorizontal, AlignStartVertical, AlignVerticalSpaceAround, ArrowRightLeft, ChevronsDownUp, ChevronsUpDown,
   Copy, CopyPlus, Diamond, Frame, Grid3x3, Heading, Map as MapIcon, Maximize, Minus, Palette, Plus, RectangleHorizontal,
-  SeparatorHorizontal, StickyNote, Trash2,
+  SeparatorHorizontal, SquareDashedMousePointer, StickyNote, Trash2,
 } from 'lucide-react'
 import { nodeTypes } from './nodes'
 import { addEls, allBoards, cloneEls, copyEls, moveCard, moveEls, newEl, nextOrder, patchEls, removeEls, storyEls, SIZES } from './model'
@@ -20,6 +20,8 @@ const LANE_W = 250, LANE_STEP = 280, CARD_H = 76, CARD_STEP = 88, LANE_TOP = 52
 const Z: Record<string, number> = { frame: 0, lane: 0, divider: 1 }
 const FIXED_H = new Set<ElType>(['note', 'frame', 'divider'])
 const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform)
+
+const isTouch = typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0
 
 export const isTyping = (e: Event) => {
   const el = e.target as HTMLElement | null
@@ -79,6 +81,8 @@ export function Board() {
   edgesRef.current = edges
   const wrap = useRef<HTMLDivElement>(null)
   const mouse = useRef<{ x: number; y: number } | null>(null)
+  const [boxSelect, setBoxSelect] = useState(false)
+  const lastTap = useRef({ t: 0, x: 0, y: 0, target: null as Element | null })
   const frameDrag = useRef(new Map<string, { start: { x: number; y: number }; kids: Map<string, { x: number; y: number }> }>())
   const isSeason = project.seasons.some((s) => s.id === board)
 
@@ -298,7 +302,24 @@ export function Board() {
   }, [rf])
 
   const onDoubleClick = (e: React.MouseEvent) => {
+    if (Date.now() - lastTap.current.t < 600) return // ya lo gestionó el doble toque
     if ((e.target as HTMLElement).classList.contains('react-flow__pane')) add('scene', rf.screenToFlowPosition({ x: e.clientX, y: e.clientY }))
+  }
+  // iPad: Safari no siempre emite dblclick con el dedo, así que detectamos el doble toque.
+  const onPointerUp = (e: React.PointerEvent) => {
+    if (e.pointerType === 'mouse') return
+    const el = e.target as HTMLElement
+    const node = el.closest('.react-flow__node')
+    const target = node ?? (el.classList.contains('react-flow__pane') ? el : null)
+    const prev = lastTap.current
+    const double = target && prev.target === target && e.timeStamp - prev.t < 350 && Math.hypot(e.clientX - prev.x, e.clientY - prev.y) < 30
+    lastTap.current = { t: double ? 0 : e.timeStamp, x: e.clientX, y: e.clientY, target: double ? null : target }
+    if (!double) return
+    lastTap.current.t = Date.now()
+    if (node) {
+      const id = node.getAttribute('data-id')
+      if (id && !node.classList.contains('react-flow__node-lane') && !el.closest('input, textarea, button')) useStore.setState({ editing: id })
+    } else add('scene', rf.screenToFlowPosition({ x: e.clientX, y: e.clientY }))
   }
 
   const settings = project.settings
@@ -307,7 +328,7 @@ export function Board() {
   const boards = useMemo(() => allBoards(project).filter((b) => b.id !== board), [project.seasons, board])
 
   return (
-    <div className="board" ref={wrap} onDoubleClick={onDoubleClick} onContextMenu={(e) => e.preventDefault()} onMouseMove={(e) => { mouse.current = { x: e.clientX, y: e.clientY } }}>
+    <div className="board" ref={wrap} onDoubleClick={onDoubleClick} onContextMenu={(e) => e.preventDefault()} onPointerUp={onPointerUp} onMouseMove={(e) => { mouse.current = { x: e.clientX, y: e.clientY } }}>
       <ReactFlow
         nodes={nodes} edges={edges} nodeTypes={nodeTypes}
         onNodesChange={onNodesChange} onEdgesChange={onEdgesChange} onConnect={onConnect}
@@ -318,7 +339,7 @@ export function Board() {
         onMoveEnd={(_, v) => viewports.set(board, v)}
         connectionMode={ConnectionMode.Loose}
         defaultEdgeOptions={{ markerEnd: { type: MarkerType.ArrowClosed } }}
-        selectionOnDrag panOnDrag={[1, 2]} panOnScroll zoomOnPinch zoomOnDoubleClick={false}
+        selectionOnDrag panOnDrag={boxSelect ? false : [1, 2]} panOnScroll zoomOnPinch zoomOnDoubleClick={false}
         zoomActivationKeyCode={isMac ? 'Meta' : 'Control'} multiSelectionKeyCode={isMac ? ['Meta', 'Shift'] : ['Control', 'Shift']}
         deleteKeyCode={null} selectionKeyCode={null}
         snapToGrid={settings.snap} snapGrid={[20, 20]}
@@ -340,6 +361,7 @@ export function Board() {
             <ToolBtn icon={<Frame size={16} />} label={t('tool.frame')} onClick={() => add('frame')} />
             <ToolBtn icon={<SeparatorHorizontal size={16} />} label={t('tool.divider')} onClick={() => add('divider')} />
             <span className="sep" />
+            {isTouch && <ToolBtn icon={<SquareDashedMousePointer size={16} />} label={t('tool.boxSelect')} on={boxSelect} onClick={() => setBoxSelect(!boxSelect)} />}
             <ToolBtn icon={<ChevronsUpDown size={16} />} label={t('tool.expandAll')} onClick={() => setAll(true)} />
             <ToolBtn icon={<ChevronsDownUp size={16} />} label={t('tool.collapseAll')} onClick={() => setAll(false)} />
             <ToolBtn icon={<Grid3x3 size={16} />} label={t('tool.snap')} on={settings.snap} onClick={() => setSetting({ snap: !settings.snap })} />
