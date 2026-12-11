@@ -6,6 +6,10 @@ export type ColorKey = (typeof COLORS)[number]
 export const EL_TYPES = ['scene', 'beat', 'note', 'heading', 'frame', 'divider'] as const
 export type ElType = (typeof EL_TYPES)[number]
 
+/** Dramatic function a story card can carry; drives the structure map. */
+export const ROLES = ['inciting', 'turn', 'midpoint', 'climax'] as const
+export type Role = (typeof ROLES)[number]
+
 /** Types that live in the narrative order (outline). */
 export const isStory = (t: ElType) => t === 'scene' || t === 'beat'
 
@@ -27,6 +31,10 @@ export interface El {
   expanded?: boolean
   /** Explicit narrative order inside its board (scene/beat only). */
   order?: number
+  /** Dramatic function (scene/beat only). */
+  role?: Role
+  /** Manual tension 0-10; when absent the structure map computes it. */
+  tension?: number
 }
 
 export interface Link {

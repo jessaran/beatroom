@@ -14,7 +14,7 @@ interface State {
   lastKey?: string
   lastTime: number
   board: string
-  view: 'board' | 'outline'
+  view: 'board' | 'outline' | 'structure'
   editing: string | null
   /** Ids to select after the next board rebuild (new, pasted or duplicated elements). */
   pending: string[] | null

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ArrowDown, ArrowUp, ChevronLeft, Clapperboard, Eye, Film, House, Keyboard, LayoutGrid, List, Plus, Trash2, Tv } from 'lucide-react'
+import { ArrowDown, ArrowUp, ChartSpline, ChevronLeft, Clapperboard, Eye, Film, House, Keyboard, LayoutGrid, List, Plus, Trash2, Tv } from 'lucide-react'
 import { closeProject, setBoard, update, useStore } from './store'
 import { useT } from './i18n'
 import { uid } from './model'
@@ -43,6 +43,7 @@ export function Sidebar({ onHelp }: { onHelp: () => void }) {
       <div className="seg">
         <button className={view === 'board' ? 'on' : ''} onClick={() => useStore.setState({ view: 'board' })}><LayoutGrid size={14} /> {t('view.board')}</button>
         <button className={view === 'outline' ? 'on' : ''} onClick={() => useStore.setState({ view: 'outline' })}><List size={14} /> {t('view.outline')}</button>
+        <button className={view === 'structure' ? 'on' : ''} onClick={() => useStore.setState({ view: 'structure' })}><ChartSpline size={14} /> {t('view.structure')}</button>
       </div>
 
       <div className="side-scroll">

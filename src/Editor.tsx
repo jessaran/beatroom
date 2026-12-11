@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Check, CircleAlert, Focus, Loader, PanelLeft, Redo2, Undo2, X } from 'lucide-react'
 import { Board, Zoom, isTyping } from './Board'
 import { Outline } from './Outline'
+import { Structure } from './Structure'
 import { EditPanel } from './Panel'
 import { Sidebar } from './Sidebar'
 import { redo, undo, useStore } from './store'
@@ -30,7 +31,7 @@ export function Editor() {
       else if (mod && k === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo() }
       else if (mod && k === 'y') { e.preventDefault(); redo() }
       else if (e.key === '?') setHelp((h) => !h)
-      else if (k === 'escape' && useStore.getState().view === 'outline') useStore.setState({ editing: null })
+      else if (k === 'escape' && useStore.getState().view !== 'board') useStore.setState({ editing: null })
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -42,7 +43,7 @@ export function Editor() {
     <div className={`editor ${focus ? 'focus' : ''}`}>
       {sidebar && !focus && <Sidebar onHelp={() => setHelp(true)} />}
       <main className="stage">
-        {view === 'board' ? <Board /> : <Outline />}
+        {view === 'board' ? <Board /> : view === 'outline' ? <Outline /> : <Structure />}
         {!focus && (
           <>
             {!sidebar && (

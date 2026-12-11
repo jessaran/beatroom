@@ -3,7 +3,7 @@ import { CopyPlus, Trash2, X } from 'lucide-react'
 import { allBoards, cloneEls, moveEls, patchEls, removeEls } from './model'
 import { update, useStore } from './store'
 import { useT } from './i18n'
-import { COLORS, isStory, type El } from './types'
+import { COLORS, ROLES, isStory, type El } from './types'
 
 /** Side panel to write comfortably in any element. Every keystroke is saved (one undo step per field burst). */
 export function EditPanel() {
@@ -61,6 +61,20 @@ export function EditPanel() {
           {project.legend[el.color] && <span className="muted small">{project.legend[el.color]}</span>}
         </div>
         {story && <TagEditor tags={el.tags ?? []} all={allTags} onChange={(v) => update((p) => patchEls(p, [id], { tags: v }))} />}
+        {story && (
+          <>
+            <label className="field"><span>{t('role.label')}</span>
+              <select className="input" value={el.role ?? ''} onChange={(e) => set('role', e.target.value || undefined)}>
+                <option value="">{t('role.none')}</option>
+                {ROLES.map((r) => <option key={r} value={r}>{t(`role.${r}`)}</option>)}
+              </select>
+            </label>
+            <div className="field"><span>{t('role.tension')}: {el.tension == null ? t('role.auto') : <b>{el.tension} / 10</b>}
+              {el.tension != null && <> · <button className="link" onClick={() => set('tension', undefined)}>{t('role.reset')}</button></>}</span>
+              <input type="range" min={0} max={10} step={1} value={el.tension ?? 5} aria-label={t('role.tension')} onChange={(e) => set('tension', Number(e.target.value))} />
+            </div>
+          </>
+        )}
         {story && project.mode === 'series' && (
           <label className="field"><span>{t('panel.board')}</span>
             <select className="input" value={el.board} onChange={(e) => update((p) => moveEls(p, [id], e.target.value))}>

@@ -1,5 +1,5 @@
 import Dexie, { type EntityTable } from 'dexie'
-import { COLORS, EL_TYPES, SCHEMA, type El, type Link, type Project } from './types'
+import { COLORS, EL_TYPES, ROLES, SCHEMA, type El, type Link, type Project } from './types'
 import { uid } from './model'
 
 export const db = new Dexie('beatroom') as Dexie & { projects: EntityTable<Project, 'id'> }
@@ -40,6 +40,8 @@ function cleanEl(e: any): El {
     ...(Array.isArray(e.tags) ? { tags: e.tags.filter((x: unknown) => typeof x === 'string') } : {}),
     ...(e.expanded != null ? { expanded: !!e.expanded } : {}),
     ...(e.order != null ? { order: num(e.order) } : {}),
+    ...(ROLES.includes(e.role) ? { role: e.role } : {}),
+    ...(e.tension != null ? { tension: Math.min(10, Math.max(0, num(e.tension))) } : {}),
   }
 }
 

@@ -36,6 +36,7 @@ export const SceneNode = memo(({ data, selected }: NodeProps) => {
       <div className="card-head">
         {el.num && <span className="num">{el.num}</span>}
         <span className="slug">{el.slug || <span className="ph">{t('card.noSlug')}</span>}</span>
+        {el.role && <span className="role-badge">{t(`role.${el.role}`)}</span>}
         {el.body && (
           <button className="nodrag tiny-btn" title={el.expanded ? t('card.collapse') : t('card.expand')} onClick={() => toggle(el)}>
             {el.expanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
@@ -60,6 +61,7 @@ export const BeatNode = memo(({ data, selected }: NodeProps) => {
       <div className="card-head">
         <span className="beat-mark">◆</span>
         <span className="card-title">{el.title || <span className="ph">{t('card.beat')}</span>}</span>
+        {el.role && <span className="role-badge">{t(`role.${el.role}`)}</span>}
         {el.body && (
           <button className="nodrag tiny-btn" onClick={() => toggle(el)}>{el.expanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}</button>
         )}
