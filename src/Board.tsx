@@ -43,7 +43,7 @@ function buildNodes(p: Project, board: string, filter: { colors: ColorKey[]; tag
   const nodes: Node[] = own.map((e) => ({
     id: e.id, type: e.type, position: { x: e.x, y: e.y }, data: e as any,
     width: e.w, ...(FIXED_H.has(e.type) ? { height: e.h } : {}),
-    zIndex: Z[e.type] ?? 2, className: dim(e),
+    zIndex: (Z[e.type] ?? 2) + (e.expanded ? 1 : 0), className: dim(e), // desplegada encima de sus vecinas
     ...(e.type === 'frame' ? { dragHandle: '.frame-title' } : {}),
   }))
   const season = p.seasons.find((s) => s.id === board)
