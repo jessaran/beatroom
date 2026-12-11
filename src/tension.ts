@@ -1,4 +1,4 @@
-import { outlineGroups, boardEls } from './model'
+import { frameAt, outlineGroups } from './model'
 import type { El, Project, Role } from './types'
 
 /** Height each dramatic function lifts a card above the rising baseline (negative: a valley). */
@@ -64,10 +64,8 @@ export function structureOf(p: Project, board: string): { items: El[]; spans: Sp
     let i = 0
     for (const g of groups) for (const _ of g.items) push(g.title, i++)
   } else {
-    const frames = boardEls(p, board).filter((e) => e.type === 'frame')
     items.forEach((e, i) => {
-      const cx = e.x + e.w / 2, cy = e.y + 30
-      const f = frames.find((f) => cx >= f.x && cx <= f.x + f.w && cy >= f.y && cy <= f.y + (f.h ?? 0))
+      const f = frameAt(p, e)
       if (f) push(f.title || '', i)
     })
   }

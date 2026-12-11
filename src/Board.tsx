@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
-  Background, BackgroundVariant, ConnectionMode, MarkerType, MiniMap, Panel, ReactFlow, useReactFlow, useViewport,
+  Background, BackgroundVariant, ConnectionMode, MarkerType, MiniMap, Panel, ReactFlow, useReactFlow, useViewport, ViewportPortal,
   type Connection, type Edge, type Node, type OnEdgesChange, type OnNodesChange, type OnSelectionChangeParams, type Viewport,
 } from '@xyflow/react'
 import {
@@ -10,11 +10,12 @@ import {
   SeparatorHorizontal, SquareDashedMousePointer, StickyNote, Trash2,
 } from 'lucide-react'
 import { nodeTypes } from './nodes'
-import { addEls, allBoards, cloneEls, copyEls, moveCard, moveEls, newEl, nextOrder, patchEls, removeEls, storyEls, SIZES } from './model'
+import { addEls, allBoards, cloneEls, copyEls, frameAround, putInFrame, moveCard, moveEls, newEl, nextOrder, patchEls, removeEls, storyEls, SIZES } from './model'
 import { update, useStore } from './store'
 import { useT } from './i18n'
 import { swatch } from './colors'
 import { RolePicker } from './Panel'
+import { smartSnap, type Guide } from './guides'
 import { COLORS, isStory, type ColorKey, type El, type ElType, type Link, type Project } from './types'
 
 const LANE_W = 250, LANE_STEP = 280, CARD_H = 76, CARD_STEP = 88, LANE_TOP = 52
@@ -33,7 +34,8 @@ let clipboard: { els: El[]; links: Link[] } | null = null
 const viewports = new Map<string, Viewport>()
 
 function matches(e: El, f: { colors: ColorKey[]; tags: string[] }) {
-  if (!isStory(e.type) && e.type !== 'note') return true
+  if (e.type === 'note') return !f.colors.length && !f.tags.length // a note's colour is decoration, not a plot
+  if (!isStory(e.type)) return true
   return (!f.colors.length || f.colors.includes(e.color)) && (!f.tags.length || !!e.tags?.some((t) => f.tags.includes(t)))
 }
 
@@ -162,13 +164,31 @@ export function Board() {
     return moves
   }
 
-  const onDrag = useCallback((_: unknown, dragged: Node[]) => {
-    if (!frameDrag.current.size) return
+  // smart guides: the dragged group snaps to other elements' edges, centres and spacing (hold Alt to move freely)
+  const [guides, setGuides] = useState<Guide[]>([])
+  const snapped = (e: { altKey?: boolean } | null, dragged: Node[]) => {
+    if (e?.altKey || dragged.some((n) => n.type === 'laneCard' || n.type === 'lane')) return { nodes: dragged, guides: [] }
+    const skip = new Set(dragged.map((n) => n.id))
+    frameDrag.current.forEach((f) => f.kids.forEach((_, id) => skip.add(id)))
+    const bs = dragged.map(boxOf)
+    const x = Math.min(...bs.map((b) => b.x)), y = Math.min(...bs.map((b) => b.y))
+    const b = { x, y, w: Math.max(...bs.map((b) => b.x + b.w)) - x, h: Math.max(...bs.map((b) => b.y + b.h)) - y }
+    const others = nodesRef.current.filter((n) => !skip.has(n.id) && n.type !== 'lane' && n.type !== 'laneCard').map((n) => ({ ...boxOf(n), frame: n.type === 'frame' }))
+    const r = smartSnap(b, others, Math.min(24, 6 / rf.getZoom())) // ~6 screen px, capped so a zoomed-out board doesn't jump
+    return { nodes: dragged.map((n) => ({ ...n, position: { x: n.position.x + r.dx, y: n.position.y + r.dy } })), guides: r.guides }
+  }
+
+  const onDrag = useCallback((e: { altKey?: boolean } | null, raw: Node[]) => {
+    const { nodes: dragged, guides } = snapped(e, raw)
+    setGuides(guides)
     const moves = kidMoves(dragged)
-    setNodes((ns) => ns.map((n) => (moves.has(n.id) ? { ...n, position: moves.get(n.id)! } : n)))
+    dragged.forEach((n, i) => { if (n.position !== raw[i].position) moves.set(n.id, n.position) })
+    if (moves.size) setNodes((ns) => ns.map((n) => (moves.has(n.id) ? { ...n, position: moves.get(n.id)! } : n)))
   }, [])
 
-  const onDragStop = useCallback((_: unknown, dragged: Node[]) => {
+  const onDragStop = useCallback((e: { altKey?: boolean } | null, raw: Node[]) => {
+    const dragged = snapped(e, raw).nodes
+    setGuides([])
     const moves = kidMoves(dragged)
     frameDrag.current.clear()
     const lane = dragged.filter((n) => n.type === 'laneCard').sort((a, b) => a.position.y - b.position.y)
@@ -335,7 +355,7 @@ export function Board() {
         nodes={nodes} edges={edges} nodeTypes={nodeTypes}
         onNodesChange={onNodesChange} onEdgesChange={onEdgesChange} onConnect={onConnect}
         onSelectionChange={onSelectionChange}
-        onNodeDragStart={(e, _n, ns) => onDragStart(e, ns)} onNodeDrag={(e, _n, ns) => onDrag(e, ns)} onNodeDragStop={(e, _n, ns) => onDragStop(e, ns)}
+        onNodeDragStart={(e, _n, ns) => onDragStart(e, ns)} onNodeDrag={(e, _n, ns) => onDrag(e as any, ns)} onNodeDragStop={(e, _n, ns) => onDragStop(e as any, ns)}
         onSelectionDragStart={onDragStart} onSelectionDrag={onDrag} onSelectionDragStop={onDragStop}
         onNodeDoubleClick={(_, n) => n.type !== 'lane' && useStore.setState({ editing: n.id })}
         onMoveEnd={(_, v) => viewports.set(board, v)}
@@ -348,6 +368,13 @@ export function Board() {
         minZoom={0.05} maxZoom={2.5} zIndexMode="manual" elevateNodesOnSelect={false}
         onlyRenderVisibleElements
       >
+        {guides.length > 0 && (
+          <ViewportPortal>
+            <svg className="guides" width="1" height="1">
+              {guides.map((g, i) => <line key={i} x1={g.x1} y1={g.y1} x2={g.x2} y2={g.y2} className={g.gap ? 'gap' : ''} vectorEffect="non-scaling-stroke" />)}
+            </svg>
+          </ViewportPortal>
+        )}
         <Background variant={BackgroundVariant.Dots} gap={20} size={1.2} color="var(--dots)" />
         {settings.minimap && !focus && (
           <MiniMap pannable zoomable position="bottom-right" className="minimap"
@@ -380,6 +407,21 @@ export function Board() {
                     ))}
                   </div>
                 </Menu>
+                {selIds.some((id) => project.els.find((e) => e.id === id)?.type !== 'frame') && (
+                  <Menu icon={<Frame size={16} />} label={t('frame.menu')}>
+                    <div className="menu-list frame-menu">
+                      <p className="muted small">{t('frame.hint')}</p>
+                      <button className="btn tiny" onClick={() => update((p) => {
+                        const r = frameAround(p, selIds)
+                        useStore.setState({ editing: r.id })
+                        return r.project
+                      })}><Frame size={14} /> {t('frame.wrap')}</button>
+                      {project.els.filter((e) => e.type === 'frame' && e.board === board).map((f) => (
+                        <button key={f.id} className="btn tiny" onClick={() => update((p) => putInFrame(p, selIds, f.id))}>{t('frame.moveTo', { name: f.title || t('tool.frame') })}</button>
+                      ))}
+                    </div>
+                  </Menu>
+                )}
                 {storySel.length > 0 && (
                   <Menu icon={<Flag size={16} />} label={t('role.label')}>
                     <div className="menu-list role-menu">

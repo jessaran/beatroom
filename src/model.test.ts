@@ -1,6 +1,6 @@
 import 'fake-indexeddb/auto'
 import { describe, expect, it } from 'vitest'
-import { cloneEls, createProject, demoProject, moveCard, moveEls, newEl, orderFromLayout, outlineGroups, removeEls, storyEls } from './model'
+import { cloneEls, createProject, demoProject, frameAround, frameAt, putInFrame, moveCard, moveEls, newEl, orderFromLayout, outlineGroups, removeEls, storyEls } from './model'
 import { parseImport, validateProject } from './db'
 import { translate } from './i18n'
 import { MAIN, SCHEMA } from './types'
@@ -74,5 +74,29 @@ describe('import validation', () => {
     const v = validateProject(JSON.parse(JSON.stringify(raw)))
     expect(v.els[0].color).toBe('white')
     expect(v.links).toHaveLength(p.links.length)
+  })
+})
+
+describe('frames', () => {
+  it('moves cards into an act and keeps the outline in act order', () => {
+    const p = demoProject(t)
+    const frames = p.els.filter((e) => e.type === 'frame')
+    const act1 = frames.find((f) => f.title?.includes('I') && !f.title.includes('II'))!
+    const story = storyEls(p, MAIN)
+    const last = story[story.length - 1]
+    expect(frameAt(p, last)?.id).not.toBe(act1.id)
+    const q = putInFrame(p, [last.id], act1.id)
+    const moved = q.els.find((e) => e.id === last.id)!
+    expect(frameAt(q, moved)?.id).toBe(act1.id)
+    const order = storyEls(q, MAIN).map((e) => frameAt(q, e)?.id)
+    const idx = order.lastIndexOf(act1.id)
+    expect(storyEls(q, MAIN)[idx].id).toBe(last.id) // it now closes act I in the outline
+  })
+
+  it('wraps a selection in a new frame that contains it', () => {
+    const p = demoProject(t)
+    const ids = storyEls(p, MAIN).slice(0, 2).map((e) => e.id)
+    const r = frameAround(p, ids)
+    for (const id of ids) expect(frameAt(r.project, r.project.els.find((e) => e.id === id)!)?.id).toBe(r.id)
   })
 })

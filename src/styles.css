@@ -297,3 +297,8 @@ html, body { overscroll-behavior: none; touch-action: manipulation; }
 .role-guide { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: 1240px; margin: 0 auto 12px; }
 .role-guide .chip { font-size: 12px; padding: 3px 9px; cursor: default; }
 .role-guide .chip.missing { border-style: dashed; color: var(--muted); }
+.frame-menu { width: 270px; }
+.frame-menu .btn { justify-content: flex-start; }
+.guides { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 1000; }
+.guides line { stroke: #ff3d7f; stroke-width: 1; }
+.guides line.gap { stroke-width: 2; stroke-dasharray: 4 3; }

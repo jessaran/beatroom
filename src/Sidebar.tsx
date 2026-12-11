@@ -19,7 +19,7 @@ export function Sidebar({ onHelp }: { onHelp: () => void }) {
     const c: Record<string, number> = {}
     const tags: Record<string, number> = {}
     for (const e of project.els) {
-      if (e.type === 'scene' || e.type === 'beat' || e.type === 'note') c[e.color] = (c[e.color] ?? 0) + 1
+      if (e.type === 'scene' || e.type === 'beat') c[e.color] = (c[e.color] ?? 0) + 1
       for (const tag of e.tags ?? []) tags[tag] = (tags[tag] ?? 0) + 1
     }
     return { c, tags }

@@ -96,6 +96,62 @@ export function freeSpot(p: Project, board: string) {
   return { x: Math.max(...els.map((e) => e.x + e.w)) + 40, y: Math.min(...els.map((e) => e.y)) }
 }
 
+// ---------- frames (acts, sequences, blocks) ----------
+
+const CARD_H_EST = 120 // shortcut: card heights are only measured on screen; this estimate is enough to pack and enclose
+
+/** The frame whose area holds the card's head (same rule the board uses to drag frame contents). */
+export function frameAt(p: Project, e: El): El | undefined {
+  const cx = e.x + e.w / 2, cy = e.y + 30
+  // innermost frame wins when frames are nested (a sequence inside an act)
+  return boardEls(p, e.board)
+    .filter((f) => f.type === 'frame' && f.id !== e.id && cx >= f.x && cx <= f.x + f.w && cy >= f.y && cy <= f.y + (f.h ?? 0))
+    .sort((a, b) => a.w * (a.h ?? 0) - b.w * (b.h ?? 0))[0]
+}
+
+/** Wraps the given elements in a new frame; returns its id so the caller can open it to name it. */
+export function frameAround(p: Project, ids: string[]): { project: Project; id: string } {
+  const els = p.els.filter((e) => ids.includes(e.id) && e.type !== 'frame')
+  if (!els.length) return { project: p, id: '' }
+  const x1 = Math.min(...els.map((e) => e.x)) - 40, y1 = Math.min(...els.map((e) => e.y)) - 80
+  const x2 = Math.max(...els.map((e) => e.x + e.w)) + 40, y2 = Math.max(...els.map((e) => e.y + (e.h ?? CARD_H_EST))) + 40
+  const f = newEl('frame', els[0].board, x1, y1, { w: x2 - x1, h: y2 - y1, title: '' })
+  return { project: { ...p, els: [f, ...p.els] }, id: f.id }
+}
+
+/**
+ * Moves cards into a frame: each takes the first free slot of the frame's grid (the frame grows if full),
+ * and story cards go to the end of that frame's stretch of the outline.
+ */
+export function putInFrame(p: Project, ids: string[], frameId: string): Project {
+  const f = p.els.find((e) => e.id === frameId && e.type === 'frame')
+  if (!f) return p
+  const SX = 280, SY = 150, X0 = f.x + 30, Y0 = f.y + 70
+  const cols = Math.max(1, Math.floor((f.w - 40) / SX))
+  const moving = p.els.filter((e) => ids.includes(e.id) && e.board === f.board && e.type !== 'frame')
+  const used = new Set(
+    boardEls(p, f.board).filter((e) => !ids.includes(e.id) && e.type !== 'frame' && frameAt(p, e)?.id === f.id)
+      .map((e) => `${Math.round((e.x - X0) / SX)},${Math.round((e.y - Y0) / SY)}`),
+  )
+  const pos = new Map<string, { x: number; y: number }>()
+  let slot = 0, bottom = f.y + (f.h ?? 0)
+  for (const e of moving) {
+    while (used.has(`${slot % cols},${Math.floor(slot / cols)}`)) slot++
+    const x = X0 + (slot % cols) * SX, y = Y0 + Math.floor(slot / cols) * SY
+    used.add(`${slot % cols},${Math.floor(slot / cols)}`)
+    pos.set(e.id, { x, y })
+    bottom = Math.max(bottom, y + CARD_H_EST + 30)
+  }
+  p = patchEls(p, pos.keys(), (e) => pos.get(e.id)!)
+  p = patchEls(p, [f.id], { h: bottom - f.y })
+  for (const e of moving.filter((m) => isStory(m.type))) {
+    const list = storyEls(p, f.board).filter((x) => x.id !== e.id)
+    const last = list.map((x, i) => (frameAt(p, x)?.id === f.id ? i : -1)).reduce((a, b) => Math.max(a, b), -1)
+    p = moveCard(p, e.id, f.board, last >= 0 ? last + 1 : list.length)
+  }
+  return p
+}
+
 /** Moves a story card to `board` at narrative position `index` (no copies: same object). */
 export function moveCard(p: Project, id: string, board: string, index: number): Project {
   const card = p.els.find((e) => e.id === id)

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { CopyPlus, Trash2, X } from 'lucide-react'
-import { allBoards, cloneEls, moveEls, patchEls, removeEls } from './model'
+import { allBoards, boardEls, cloneEls, frameAt, moveEls, patchEls, putInFrame, removeEls } from './model'
 import { update, useStore } from './store'
 import { useT } from './i18n'
 import { COLORS, isStory, rolesFor, type El, type Role } from './types'
@@ -55,10 +55,10 @@ export function EditPanel() {
         <div className="field"><span>{t('panel.color')}</span>
           <div className="swatches">
             {COLORS.map((c) => (
-              <button key={c} className={`swatch c-${c} ${el.color === c ? 'on' : ''}`} title={project.legend[c] || c} onClick={() => set('color', c)} />
+              <button key={c} className={`swatch c-${c} ${el.color === c ? 'on' : ''}`} title={(story && project.legend[c]) || t(`color.${c}`)} onClick={() => set('color', c)} />
             ))}
           </div>
-          {project.legend[el.color] && <span className="muted small">{project.legend[el.color]}</span>}
+          {story && project.legend[el.color] && <span className="muted small">{project.legend[el.color]}</span>}
         </div>
         {story && <TagEditor tags={el.tags ?? []} all={allTags} onChange={(v) => update((p) => patchEls(p, [id], { tags: v }))} />}
         {story && (
@@ -72,6 +72,18 @@ export function EditPanel() {
             </div>
           </>
         )}
+        {el.type !== 'frame' && (() => {
+          const frames = boardEls(project, el.board).filter((f) => f.type === 'frame')
+          if (!frames.length) return null
+          return (
+            <label className="field"><span>{t('frame.in')}</span>
+              <select className="input" value={frameAt(project, el)?.id ?? ''} onChange={(e) => e.target.value && update((p) => putInFrame(p, [id], e.target.value))}>
+                <option value="">{t('frame.none')}</option>
+                {frames.map((f) => <option key={f.id} value={f.id}>{f.title || t('tool.frame')}</option>)}
+              </select>
+            </label>
+          )
+        })()}
         {story && project.mode === 'series' && (
           <label className="field"><span>{t('panel.board')}</span>
             <select className="input" value={el.board} onChange={(e) => update((p) => moveEls(p, [id], e.target.value))}>

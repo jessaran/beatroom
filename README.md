@@ -16,6 +16,12 @@ Funciona entera en el navegador. No hay cuentas, servidores ni base de datos rem
 
 **Elementos.** Escenas (nº opcional, encabezado tipo `INT. DESPACHO – DÍA`, título, contenido sin límite, color, etiquetas), beats, notas adhesivas, encabezados de texto, contenedores, separadores y flechas entre elementos (arrastra desde los puntos que aparecen al pasar el ratón). Al mover un contenedor se mueve lo que tiene dentro (todo elemento cuyo centro esté dentro del marco).
 
+**Actos y bloques.** Un acto, una secuencia o el teaser es un contenedor con título. Se crea con el botón «Contenedor» de la barra, o seleccionando tarjetas y usando «Acto / contenedor › Crear contenedor alrededor». Una tarjeta pertenece al acto en cuyo recuadro está. Para mandarla a otro, arrástrala dentro, usa el campo «Acto / bloque» del panel o, con varias seleccionadas, «Acto / contenedor › Mover a…»: se colocan en el primer hueco libre (el contenedor crece si hace falta) y pasan al final de ese acto en la escaleta.
+
+**Guías inteligentes.** Al arrastrar, la tarjeta (o la selección) se ajusta a los bordes y centros de los demás elementos y al mismo espaciado que ya hay entre ellos, con líneas guía rosas, como en Illustrator o Figma. Mantén Alt (⌥) para moverla libremente.
+
+**Notas.** Las notas adhesivas son apuntes: su color es solo visual, no cuentan en la leyenda de tramas y se atenúan al filtrar por color o etiqueta.
+
 **Tres vistas de tarjeta.** Compacta (encabezado y título), desplegada (con contenido) y edición en un panel lateral amplio. Desplegar/contraer una o todas.
 
 **Colores y tramas.** Leyenda editable (por defecto: Trama A, B, C, romántica, arco de personaje, pendiente). Pulsar una muestra de color o una etiqueta resalta esas tarjetas y atenúa el resto, sin quitarlas.
@@ -53,6 +59,7 @@ Etiquetas: Ana, trama A
 | ⌘/Ctrl + A | Seleccionar todo |
 | Supr / ⌫ | Eliminar selección |
 | Arrastrar con el botón derecho, Espacio + arrastrar, botón central | Desplazar la pizarra |
+| Alt (⌥) mientras arrastras | Mover sin guías inteligentes |
 | iPad: un dedo / pellizcar / doble toque | Desplazar / zoom / crear o editar tarjeta. El botón «Seleccionar por área» activa la selección con el dedo |
 | Rueda / dos dedos | Desplazar · con ⌘/Ctrl o pellizco: zoom |
 | Arrastrar en vacío · ⇧/⌘ + clic | Selección por área · añadir a la selección |
