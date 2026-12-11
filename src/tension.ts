@@ -1,8 +1,12 @@
 import { outlineGroups, boardEls } from './model'
 import type { El, Project, Role } from './types'
 
-/** Height each dramatic function lifts a card above the rising baseline. */
-const LIFT: Record<Role, number> = { inciting: 0.14, midpoint: 0.16, turn: 0.2, climax: 0 }
+/** Height each dramatic function lifts a card above the rising baseline (negative: a valley). */
+const LIFT: Partial<Record<Role, number>> = {
+  inciting: 0.14, plot1: 0.2, turn: 0.2, actOut: 0.2, revelation: 0.18, midpoint: 0.16, plot2: 0.24, crisis: -0.08,
+}
+/** Functions with a fixed height wherever they fall. */
+const FIXED: Partial<Record<Role, number>> = { teaser: 0.45, climax: 1, cliffhanger: 0.92, resolution: 0.3, tag: 0.28 }
 
 /**
  * Tension 0-1 for each card in narrative order. Marked cards (role or manual tension) are anchors;
@@ -16,8 +20,8 @@ export function tensionCurve(items: El[]): number[] {
   const anchors: { i: number; v: number }[] = []
   items.forEach((e, i) => {
     if (e.tension != null) anchors.push({ i, v: e.tension / 10 })
-    else if (e.role === 'climax') anchors.push({ i, v: 1 })
-    else if (e.role) anchors.push({ i, v: Math.min(0.92, base(i) + LIFT[e.role]) })
+    else if (e.role && FIXED[e.role] != null) anchors.push({ i, v: FIXED[e.role]! })
+    else if (e.role) anchors.push({ i, v: Math.min(0.92, base(i) + (LIFT[e.role] ?? 0.15)) })
   })
   const climax = anchors.find((a) => items[a.i].role === 'climax')
   if (!anchors.length || anchors[0].i > 0) anchors.unshift({ i: 0, v: 0.15 })

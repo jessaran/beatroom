@@ -6,7 +6,7 @@ import {
 import {
   AlignCenterHorizontal, AlignCenterVertical, AlignEndHorizontal, AlignEndVertical, AlignHorizontalSpaceAround,
   AlignStartHorizontal, AlignStartVertical, AlignVerticalSpaceAround, ArrowRightLeft, ChevronsDownUp, ChevronsUpDown,
-  Copy, CopyPlus, Diamond, Frame, Grid3x3, Heading, Map as MapIcon, Maximize, Minus, Palette, Plus, RectangleHorizontal,
+  Copy, CopyPlus, Diamond, Flag, Frame, Grid3x3, Heading, Map as MapIcon, Maximize, Minus, Palette, Plus, RectangleHorizontal,
   SeparatorHorizontal, SquareDashedMousePointer, StickyNote, Trash2,
 } from 'lucide-react'
 import { nodeTypes } from './nodes'
@@ -14,6 +14,7 @@ import { addEls, allBoards, cloneEls, copyEls, moveCard, moveEls, newEl, nextOrd
 import { update, useStore } from './store'
 import { useT } from './i18n'
 import { swatch } from './colors'
+import { RolePicker } from './Panel'
 import { COLORS, isStory, type ColorKey, type El, type ElType, type Link, type Project } from './types'
 
 const LANE_W = 250, LANE_STEP = 280, CARD_H = 76, CARD_STEP = 88, LANE_TOP = 52
@@ -325,6 +326,7 @@ export function Board() {
   const settings = project.settings
   const setSetting = (patch: Partial<Project['settings']>) => useStore.setState({ project: { ...project, settings: { ...settings, ...patch } } })
   const selIds = selection.filter((id) => !id.startsWith('lane:'))
+  const storySel = project.els.filter((e) => isStory(e.type) && selIds.includes(e.id))
   const boards = useMemo(() => allBoards(project).filter((b) => b.id !== board), [project.seasons, board])
 
   return (
@@ -378,6 +380,14 @@ export function Board() {
                     ))}
                   </div>
                 </Menu>
+                {storySel.length > 0 && (
+                  <Menu icon={<Flag size={16} />} label={t('role.label')}>
+                    <div className="menu-list role-menu">
+                      <RolePicker mode={project.mode} value={storySel.every((e) => e.role === storySel[0].role) ? storySel[0].role : undefined}
+                        onChange={(r) => update((p) => patchEls(p, storySel.map((e) => e.id), { role: r }))} />
+                    </div>
+                  </Menu>
+                )}
                 {selIds.length > 1 && (
                   <Menu icon={<AlignStartVertical size={16} />} label={t('sel.align')}>
                     <div className="menu-grid">

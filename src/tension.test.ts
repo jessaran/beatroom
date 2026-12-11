@@ -28,6 +28,15 @@ describe('structure map', () => {
     expect(tensionCurve([])).toEqual([])
   })
 
+  it('handles pilot and film specific functions', () => {
+    const pilot = tensionCurve(cards(12, { 0: { role: 'teaser' }, 3: { role: 'inciting' }, 7: { role: 'actOut' }, 11: { role: 'cliffhanger' } }))
+    expect(pilot[0]).toBeGreaterThan(pilot[1]) // the teaser hooks, then the episode settles
+    expect(pilot[11]).toBeGreaterThan(pilot[7]) // ends high, no release after a cliffhanger
+    const film = tensionCurve(cards(12, { 6: { role: 'plot1' }, 8: { role: 'crisis' }, 10: { role: 'climax' }, 11: { role: 'resolution' } }))
+    expect(film[8]).toBeLessThan(film[6]) // crisis is a valley
+    expect(film[11]).toBeLessThan(film[10])
+  })
+
   it('brackets the demo cards by the act frames they sit in', () => {
     const p = demoProject(t)
     const { items, spans } = structureOf(p, MAIN)

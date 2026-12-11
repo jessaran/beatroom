@@ -283,7 +283,7 @@ html, body { overscroll-behavior: none; touch-action: manipulation; }
 .import-text { min-height: 300px; resize: vertical; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.5; }
 
 /* ---------- structure map ---------- */
-.role-badge { flex: none; font-size: 10px; font-weight: 650; padding: 1px 6px; border-radius: 99px; background: var(--accent); color: #fff; white-space: nowrap; }
+.role-badge { flex: none; max-width: 55%; overflow: hidden; text-overflow: ellipsis; font-size: 10px; font-weight: 650; padding: 1px 6px; border-radius: 99px; background: var(--accent); color: #fff; white-space: nowrap; }
 .structure .outline-head, .structure-chart, .structure-hint { max-width: 1240px; }
 .structure-hint { margin: 0 auto 12px; }
 .structure-chart { margin: 0 auto 14px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; }
@@ -291,3 +291,9 @@ html, body { overscroll-behavior: none; touch-action: manipulation; }
 .st-point { cursor: pointer; }
 .st-point:hover circle:not([fill=transparent]) { filter: brightness(1.2); }
 .outline-tools .check { display: inline-flex; align-items: center; gap: 6px; margin-right: 4px; }
+.role-picker { display: flex; flex-wrap: wrap; gap: 5px; }
+.role-picker .chip { font-size: 12px; padding: 3px 9px; }
+.role-menu { width: 260px; }
+.role-guide { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: 1240px; margin: 0 auto 12px; }
+.role-guide .chip { font-size: 12px; padding: 3px 9px; cursor: default; }
+.role-guide .chip.missing { border-style: dashed; color: var(--muted); }

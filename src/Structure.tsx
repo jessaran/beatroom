@@ -5,7 +5,7 @@ import { useStore } from './store'
 import { useT } from './i18n'
 import { fileSafe } from './db'
 import { structureOf, tensionCurve } from './tension'
-import type { El } from './types'
+import { FILM_GUIDE, SERIES_GUIDE, type El } from './types'
 
 const W = 1200, H = 640
 const L = 70, R = 50, TOP = 170, BOTTOM = H - 160
@@ -42,13 +42,20 @@ export function Structure() {
   const marked = items.some((e) => e.role)
   const name = boardName(project, board)
 
-  // anchor labels: stagger upwards when two sit close together
-  const anchors: { i: number; ly: number }[] = []
+  // anchor labels: each goes as close above its point as it can without covering another label
+  const anchors: { i: number; ly: number; bx: number; w: number; title: string; kind: string }[] = []
   items.forEach((e, i) => {
     if (!e.role) return
-    const prev = anchors[anchors.length - 1]
-    const close = prev && x(i) - x(prev.i) < 300 && prev.ly > 60
-    anchors.push({ i, ly: Math.max(42, Math.min(pts[i][1] - 70, close ? prev.ly - 66 : Infinity)) })
+    const px = pts[i][0]
+    const title = clip(label(e).toUpperCase(), 24) || '—'
+    const kind = t(`role.${e.role}`).toUpperCase() + (e.num ? ` · ${e.num}` : '')
+    const w = Math.max(title.length * 11, kind.length * 8.2, 80) + 20
+    const bx = Math.min(W - 6 - w, Math.max(6, px - w / 2))
+    const free = (ly: number) => anchors.every((a) => bx > a.bx + a.w + 8 || bx + w < a.bx - 8 || Math.abs(ly - a.ly) >= 58)
+    const pref = Math.max(54, pts[i][1] - 60)
+    const rows = [...Array(12)].map((_, k) => pref - 58 * k).filter((y) => y >= 54)
+    const ly = rows.find(free) ?? [...Array(8)].map((_, k) => pref + 58 * (k + 1)).find(free) ?? pref
+    anchors.push({ i, ly, bx, w, title, kind })
   })
   const step = Math.max(1, Math.ceil(n / 14))
 
@@ -99,6 +106,13 @@ export function Structure() {
         <p className="muted structure-hint">{t('structure.empty')}</p>
       ) : (
         <>
+          <div className="role-guide no-print" title={t('role.guideHint')}>
+            <span className="muted small">{t('role.guide')}:</span>
+            {(project.mode === 'film' ? FILM_GUIDE : SERIES_GUIDE).map((r) => {
+              const has = items.some((e) => e.role === r)
+              return <span key={r} className={`chip ${has ? 'on' : 'missing'}`}>{has ? '✓ ' : ''}{t(`role.${r}`)}</span>
+            })}
+          </div>
           {!marked && <p className="muted small structure-hint no-print">{t('structure.hint')}</p>}
           <div className="structure-chart">
             <svg ref={svg} viewBox={`0 0 ${W} ${H}`} xmlns="http://www.w3.org/2000/svg" role="img" aria-label={t('view.structure')}>
@@ -146,21 +160,15 @@ export function Structure() {
               })}
 
               {/* anchor labels */}
-              {anchors.map(({ i, ly }) => {
-                const e = items[i]
+              {anchors.map(({ i, ly, bx, w, title, kind }) => {
                 const [px, py] = pts[i]
-                const title = clip(label(e).toUpperCase(), 26)
-                const w = Math.max(title.length * 12.5, 90) + 20
-                const anchor = px - w / 2 < 10 ? 'start' : px + w / 2 > W - 10 ? 'end' : 'middle'
-                const bx = anchor === 'start' ? px - 10 : anchor === 'end' ? px - w + 10 : px - w / 2
                 return (
-                  <g key={`a${i}`} className="st-point" onClick={() => useStore.setState({ editing: e.id })}>
-                    <line x1={px} x2={px} y1={ly + 8} y2={py - 18} stroke="var(--muted)" strokeOpacity=".7" />
-                    <text x={bx + 10} y={ly - 40} fontSize="11" letterSpacing="2" fontWeight="600" fill="var(--accent)">
-                      {t(`role.${e.role}`).toUpperCase()}{e.num ? ` · ${e.num}` : ''}
-                    </text>
-                    <rect x={bx} y={ly - 32} width={w} height="36" rx="3" fill="var(--accent-soft)" />
-                    <text x={bx + 10} y={ly - 6} fontSize="21" fontWeight="750" fill="var(--accent)">{title || '—'}</text>
+                  <g key={`a${i}`} className="st-point" onClick={() => useStore.setState({ editing: items[i].id })}>
+                    <line x1={px} x2={px} y1={ly + 4} y2={py - 18} stroke="var(--muted)" strokeOpacity=".7" />
+                    <text x={bx + 10} y={ly - 36} fontSize="10.5" letterSpacing="1.5" fontWeight="600" fill="var(--accent)"
+                      stroke="var(--panel)" strokeWidth="4" paintOrder="stroke">{kind}</text>
+                    <rect x={bx} y={ly - 28} width={w} height="32" rx="3" fill="var(--accent-soft)" />
+                    <text x={bx + 10} y={ly - 6} fontSize="18" fontWeight="750" fill="var(--accent)">{title}</text>
                   </g>
                 )
               })}

@@ -7,8 +7,14 @@ export const EL_TYPES = ['scene', 'beat', 'note', 'heading', 'frame', 'divider']
 export type ElType = (typeof EL_TYPES)[number]
 
 /** Dramatic function a story card can carry; drives the structure map. */
-export const ROLES = ['inciting', 'turn', 'midpoint', 'climax'] as const
+export const ROLES = ['teaser', 'inciting', 'plot1', 'turn', 'actOut', 'revelation', 'midpoint', 'crisis', 'plot2', 'climax', 'resolution', 'cliffhanger', 'tag'] as const
 export type Role = (typeof ROLES)[number]
+/** Functions offered per mode, in story order, and the key ones the structure map asks for. */
+export const FILM_ROLES: Role[] = ['inciting', 'plot1', 'turn', 'revelation', 'midpoint', 'crisis', 'plot2', 'climax', 'resolution']
+export const SERIES_ROLES: Role[] = ['teaser', 'inciting', 'actOut', 'turn', 'revelation', 'midpoint', 'climax', 'cliffhanger', 'tag']
+export const FILM_GUIDE: Role[] = ['inciting', 'plot1', 'midpoint', 'crisis', 'plot2', 'climax', 'resolution']
+export const SERIES_GUIDE: Role[] = ['teaser', 'inciting', 'actOut', 'midpoint', 'climax', 'cliffhanger']
+export const rolesFor = (mode: 'film' | 'series') => (mode === 'film' ? FILM_ROLES : SERIES_ROLES)
 
 /** Types that live in the narrative order (outline). */
 export const isStory = (t: ElType) => t === 'scene' || t === 'beat'

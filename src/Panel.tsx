@@ -3,7 +3,7 @@ import { CopyPlus, Trash2, X } from 'lucide-react'
 import { allBoards, cloneEls, moveEls, patchEls, removeEls } from './model'
 import { update, useStore } from './store'
 import { useT } from './i18n'
-import { COLORS, ROLES, isStory, type El } from './types'
+import { COLORS, isStory, rolesFor, type El, type Role } from './types'
 
 /** Side panel to write comfortably in any element. Every keystroke is saved (one undo step per field burst). */
 export function EditPanel() {
@@ -63,12 +63,9 @@ export function EditPanel() {
         {story && <TagEditor tags={el.tags ?? []} all={allTags} onChange={(v) => update((p) => patchEls(p, [id], { tags: v }))} />}
         {story && (
           <>
-            <label className="field"><span>{t('role.label')}</span>
-              <select className="input" value={el.role ?? ''} onChange={(e) => set('role', e.target.value || undefined)}>
-                <option value="">{t('role.none')}</option>
-                {ROLES.map((r) => <option key={r} value={r}>{t(`role.${r}`)}</option>)}
-              </select>
-            </label>
+            <div className="field"><span>{t('role.label')}</span>
+              <RolePicker mode={project.mode} value={el.role} onChange={(r) => set('role', r)} />
+            </div>
             <div className="field"><span>{t('role.tension')}: {el.tension == null ? t('role.auto') : <b>{el.tension} / 10</b>}
               {el.tension != null && <> · <button className="link" onClick={() => set('tension', undefined)}>{t('role.reset')}</button></>}</span>
               <input type="range" min={0} max={10} step={1} value={el.tension ?? 5} aria-label={t('role.tension')} onChange={(e) => set('tension', Number(e.target.value))} />
@@ -87,6 +84,19 @@ export function EditPanel() {
         )}
       </div>
     </aside>
+  )
+}
+
+/** Dramatic function chips: one per card, click again to unmark. Shared by the panel and the board selection menu. */
+export function RolePicker({ mode, value, onChange }: { mode: 'film' | 'series'; value?: Role; onChange: (r: Role | undefined) => void }) {
+  const t = useT()
+  const roles = rolesFor(mode)
+  return (
+    <div className="role-picker">
+      {[...roles, ...(value && !roles.includes(value) ? [value] : [])].map((r) => (
+        <button key={r} className={`chip ${value === r ? 'on' : ''}`} onClick={() => onChange(value === r ? undefined : r)}>{t(`role.${r}`)}</button>
+      ))}
+    </div>
   )
 }
 

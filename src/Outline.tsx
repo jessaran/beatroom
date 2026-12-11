@@ -83,6 +83,7 @@ export function Outline() {
                 <div className="row-head">
                   {e.type === 'scene' && <span className="slug">{e.slug || <span className="ph">{t('card.noSlug')}</span>}</span>}
                   {e.title && <span className="row-title">{e.title}</span>}
+                  {e.role && <span className="role-badge">{t(`role.${e.role}`)}</span>}
                   {e.type === 'beat' && !e.title && <span className="ph">{t('card.beat')}</span>}
                 </div>
                 {e.body && <p className="row-body">{e.body}</p>}
