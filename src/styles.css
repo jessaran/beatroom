@@ -147,7 +147,7 @@ kbd { font-family: inherit; font-size: 12px; padding: 2px 6px; border: 1px solid
 .swatch.sm { width: 18px; height: 18px; border-radius: 5px; flex: none; }
 
 /* ---------- board ---------- */
-.board { position: absolute; inset: 0; -webkit-touch-callout: none; }
+.board { position: absolute; inset: 0; -webkit-touch-callout: none; touch-action: none; }
 .react-flow__pane, .react-flow__node { -webkit-user-select: none; user-select: none; }
 .react-flow__node :is(input, textarea, [contenteditable]) { -webkit-user-select: text; user-select: text; }
 html, body { overscroll-behavior: none; touch-action: manipulation; }

@@ -4,4 +4,7 @@ import '@xyflow/react/dist/style.css'
 import './styles.css'
 import { App } from './App'
 
+// Safari en iPad hace zoom de toda la página con el pellizco (ignora user-scalable=no); el zoom lo gestiona la pizarra.
+for (const type of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(type, (e) => e.preventDefault(), { passive: false })
+
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)
