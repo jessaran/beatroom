@@ -397,3 +397,27 @@ html, body { overscroll-behavior: none; touch-action: manipulation; }
 .project-name { font-size: 15px; }
 .role-badge { letter-spacing: .05em; }
 [data-theme=dark] .role-badge { color: #0E1113; }
+
+/* ---------- logo ---------- */
+.brand .logo-icon { width: 26px; height: 26px; margin-right: 10px; }
+.brand.small .logo-icon { width: 20px; height: 20px; margin-right: 8px; }
+.hero { display: flex; align-items: center; gap: .14em; }
+.hero .logo-icon { height: .78em; width: auto; flex: none; }
+
+/* ---------- quick start ---------- */
+.quickstart { width: min(780px, 94vw); padding: 36px 40px 28px; }
+.quickstart h2 { font-size: clamp(34px, 5vw, 56px); line-height: .92; letter-spacing: -.04em; margin: 0 0 18px; }
+.qs-lead { font-size: 18px; font-weight: 500; line-height: 1.45; margin: 0 0 22px; max-width: 640px; }
+.qs-items { margin: 0; border-top: 1px solid var(--line-3); }
+.qs-items div { display: grid; grid-template-columns: 170px 1fr; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.qs-items dt { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); padding-top: 3px; }
+.qs-items dd { margin: 0; line-height: 1.5; }
+.qs-progress { display: flex; gap: 4px; margin: 26px 0 0; }
+.qs-progress button { flex: 1; height: 3px; padding: 0; border: 0; background: var(--line); }
+.qs-progress button.on { background: var(--text); }
+.qs-foot { align-items: center; margin-top: 18px; }
+.qs-foot .spacer { flex: 1; }
+.qs-foot .btn.ghost { padding-left: 0; }
+@media (max-width: 640px) { .qs-items div { grid-template-columns: 1fr; gap: 2px; } .quickstart { padding: 26px 20px 20px; } }
+.quickstart { display: flex; flex-direction: column; min-height: min(620px, 90vh); }
+.qs-progress { margin-top: auto; padding-top: 26px; }

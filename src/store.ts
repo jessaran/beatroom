@@ -25,6 +25,7 @@ interface State {
   save: SaveState
   lang: Lang
   theme: Theme
+  guide: boolean
 }
 
 const HISTORY = 200
@@ -37,6 +38,7 @@ export const useStore = create<State>(() => ({
   sidebar: true, focus: false, save: 'saved',
   lang: (ls('beatroom.lang', navigator.language.startsWith('es') ? 'es' : 'en') as Lang),
   theme: ls('beatroom.theme', 'system') as Theme,
+  guide: !ls('beatroom.guideSeen', ''),
 }))
 
 const set = useStore.setState
@@ -130,3 +132,5 @@ if (typeof window !== 'undefined') {
 
 // dev-only handle for debugging in the browser console; stripped from production builds
 if (import.meta.env.DEV && typeof window !== 'undefined') (window as any).__beatroom = useStore
+
+export function setGuide(open: boolean) { if (!open) try { localStorage.setItem('beatroom.guideSeen', '1') } catch { /* private mode */ } set({ guide: open }) }

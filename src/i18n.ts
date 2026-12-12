@@ -4,6 +4,7 @@ import { useStore, type Lang } from './store'
 const es = {
   'common.cancel': 'Cancelar',
   'home.tagline': 'Pizarra para estructurar películas y series. Todo se guarda en este navegador.',
+  'guide.open': 'Guía rápida', 'guide.prev': 'Anterior', 'guide.next': 'Siguiente', 'guide.done': 'Empezar', 'guide.skip': 'Saltar la guía',
   'home.new': 'Nuevo proyecto', 'home.import': 'Importar', 'home.backup': 'Copia de seguridad', 'home.demo': 'Proyecto de demostración',
   'home.recent': 'Recientes', 'home.all': 'Todos los proyectos', 'home.empty': 'Aún no hay proyectos.',
   'home.rename': 'Renombrar', 'home.duplicate': 'Duplicar', 'home.export': 'Exportar JSON', 'home.delete': 'Eliminar',
@@ -116,6 +117,7 @@ type Dict = Record<keyof typeof es, string>
 const en: Dict = {
   'common.cancel': 'Cancel',
   'home.tagline': 'A whiteboard to structure films and series. Everything is stored in this browser.',
+  'guide.open': 'Quick start', 'guide.prev': 'Back', 'guide.next': 'Next', 'guide.done': 'Get started', 'guide.skip': 'Skip the guide',
   'home.new': 'New project', 'home.import': 'Import', 'home.backup': 'Backup', 'home.demo': 'Demo project',
   'home.recent': 'Recent', 'home.all': 'All projects', 'home.empty': 'No projects yet.',
   'home.rename': 'Rename', 'home.duplicate': 'Duplicate', 'home.export': 'Export JSON', 'home.delete': 'Delete',

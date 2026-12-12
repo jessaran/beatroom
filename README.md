@@ -6,6 +6,8 @@ Funciona entera en el navegador. No hay cuentas, servidores ni base de datos rem
 
 ## Qué hace
 
+**Guía rápida.** La primera vez que se abre la app aparece una guía de ocho pantallas que explica cada parte. Se vuelve a abrir con el botón del libro, junto al tema y el idioma.
+
 **Proyectos.** Crear, abrir, renombrar, duplicar, eliminar, importar y exportar (JSON). Lista de recientes. «Copia de seguridad» descarga todos los proyectos en un solo archivo, que se puede volver a importar. Al importar nunca se sobrescribe nada: si el id ya existe, entra como copia.
 
 **Dos formatos.**

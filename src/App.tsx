@@ -4,6 +4,7 @@ import { getProject } from './db'
 import { closeProject, openProject, useStore } from './store'
 import { Home } from './Home'
 import { Editor } from './Editor'
+import { Quickstart } from './Quickstart'
 
 const hashId = () => decodeURIComponent(location.hash.match(/^#\/p\/(.+)$/)?.[1] ?? '')
 
@@ -11,6 +12,7 @@ export function App() {
   const project = useStore((s) => s.project)
   const theme = useStore((s) => s.theme)
   const lang = useStore((s) => s.lang)
+  const guide = useStore((s) => s.guide)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -47,5 +49,8 @@ export function App() {
   }, [project?.id, project?.name])
 
   if (loading) return null
-  return project ? <ReactFlowProvider><Editor key={project.id} /></ReactFlowProvider> : <Home />
+  return <>
+    {project ? <ReactFlowProvider><Editor key={project.id} /></ReactFlowProvider> : <Home />}
+    {guide && <Quickstart />}
+  </>
 }

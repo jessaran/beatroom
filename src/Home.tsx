@@ -5,6 +5,8 @@ import { FILM_TEMPLATES, SERIES_TEMPLATES, createProject, demoProject, uid, type
 import { openProject } from './store'
 import { useT } from './i18n'
 import { Prefs } from './Prefs'
+
+export const LOGO = `${import.meta.env.BASE_URL}favicon.svg`
 import { SCHEMA, isStory, type Project } from './types'
 
 export function Home() {
@@ -96,11 +98,11 @@ export function Home() {
   return (
     <div className="home">
       <header className="home-head">
-        <div className="brand">Beat Room<i className="brand-dot" /></div>
+        <div className="brand"><img className="logo-icon" src={LOGO} alt="" />Beatroom</div>
         <Prefs />
       </header>
       <main className="home-main">
-        <h1 className="hero">Beat Room</h1>
+        <h1 className="hero"><img className="logo-icon" src={LOGO} alt="" />Beatroom</h1>
         <p className="tagline">{t('home.tagline')}</p>
         <div className="home-actions">
           <button className="btn primary" onClick={() => setCreating(true)}><Plus size={16} /> {t('home.new')}</button>

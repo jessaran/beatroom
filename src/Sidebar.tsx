@@ -4,6 +4,7 @@ import { closeProject, setBoard, update, useStore } from './store'
 import { useT } from './i18n'
 import { uid } from './model'
 import { Prefs } from './Prefs'
+import { LOGO } from './Home'
 import { COLORS, MAIN, type ColorKey, type Project } from './types'
 
 export const goHome = () => { closeProject(); location.hash = '' }
@@ -33,7 +34,7 @@ export function Sidebar({ onHelp }: { onHelp: () => void }) {
     <nav className="sidebar">
       <div className="side-top">
         <button className="icon-btn" title={t('side.projects')} onClick={goHome}><House size={16} /></button>
-        <span className="brand small">Beat Room<i className="brand-dot" /></span>
+        <span className="brand small"><img className="logo-icon" src={LOGO} alt="" />Beatroom</span>
         <button className="icon-btn" title={`${t('side.collapse')} (${t('keys.mod')}\\)`} onClick={() => useStore.setState({ sidebar: false })}><ChevronLeft size={16} /></button>
       </div>
 
