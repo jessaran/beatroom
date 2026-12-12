@@ -69,16 +69,16 @@ const EN: Section[] = [
 const FOOT = {
   es: {
     app: 'Sobre Beatroom', appText: 'Gratis, sin anuncios y de código abierto (licencia MIT). Sin cuentas ni servidores: tus guiones no salen de tu dispositivo.', code: 'Código en GitHub',
-    me: 'Sobre mí', meText: 'Soy Jess Aran, guionista y directora de ficción para series y cine. Creé la serie infantil Campamento Newton y escribí las series Desaparecido y Bandidos.',
-    res: 'Recursos', resText: 'Más herramientas y recursos gratis para guionistas en mi web.',
-    warn: 'Beatroom se ofrece tal cual, sin garantías. Haz copias de seguridad: si borras los datos del navegador, pierdes tus proyectos.',
+    me: 'Sobre mí', meText: 'Soy Jess Aran, guionista y directora. Desarrollo herramientas que me sirven para escribir y las comparto con la comunidad.',
+    res: 'Contacto', resText: 'Si quieres saber más de mí o escribirme, encontrarás todo en mi web.',
+    warn: 'Beatroom solo guarda tus proyectos en este navegador, no en ningún servidor. Si borras los datos del navegador, se pierden: haz copias de seguridad.',
     legal: 'Aviso legal y privacidad', updated: 'Última actualización', close: 'Cerrar',
   },
   en: {
     app: 'About Beatroom', appText: 'Free, ad-free and open source (MIT licence). No accounts or servers: your scripts never leave your device.', code: 'Code on GitHub',
-    me: 'About me', meText: 'I’m Jess Aran, a screenwriter and director of fiction series and film. I created the kids’ series Campamento Newton and wrote the series Desaparecido and Bandidos.',
-    res: 'Resources', resText: 'More free tools and resources for screenwriters on my website.',
-    warn: 'Beatroom is provided as is, without warranty. Make backups: clearing the browser’s data deletes your projects.',
+    me: 'About me', meText: 'I’m Jess Aran, a screenwriter and director. I build tools that help me write and share them with the community.',
+    res: 'Contact', resText: 'To find out more about me or get in touch, everything is on my website.',
+    warn: 'Beatroom only stores your projects in this browser, never on a server. Clearing the browser’s data deletes them: make backups.',
     legal: 'Legal notice & privacy', updated: 'Last updated', close: 'Close',
   },
 }
