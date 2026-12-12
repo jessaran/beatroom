@@ -10,3 +10,6 @@ import { App } from './App'
 for (const type of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(type, (e) => e.preventDefault(), { passive: false })
 
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)
+
+// Ask the browser not to evict projects under storage pressure (silent in Chrome/Safari; Firefox may ask).
+addEventListener('pointerdown', () => { void navigator.storage?.persist?.() }, { once: true })

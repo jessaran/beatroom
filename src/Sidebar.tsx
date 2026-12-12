@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ArrowDown, ArrowUp, ChartSpline, ChevronLeft, Eye, Film, House, Keyboard, LayoutGrid, List, Plus, Trash2, Tv } from 'lucide-react'
+import { ArrowDown, ArrowUp, ChartSpline, ChevronLeft, Eye, Film, Keyboard, LayoutGrid, List, Plus, Trash2, Tv } from 'lucide-react'
 import { closeProject, setBoard, update, useStore } from './store'
 import { useT } from './i18n'
 import { uid } from './model'
@@ -33,8 +33,7 @@ export function Sidebar({ onHelp }: { onHelp: () => void }) {
   return (
     <nav className="sidebar">
       <div className="side-top">
-        <button className="icon-btn" title={t('side.projects')} onClick={goHome}><House size={16} /></button>
-        <span className="brand small"><img className="logo-icon" src={LOGO} alt="" />Beatroom</span>
+        <button className="brand small brand-home" title={t('side.projects')} onClick={goHome}><img className="logo-icon" src={LOGO} alt="" />Beatroom</button>
         <button className="icon-btn" title={`${t('side.collapse')} (${t('keys.mod')}\\)`} onClick={() => useStore.setState({ sidebar: false })}><ChevronLeft size={16} /></button>
       </div>
 

@@ -421,3 +421,23 @@ html, body { overscroll-behavior: none; touch-action: manipulation; }
 @media (max-width: 640px) { .qs-items div { grid-template-columns: 1fr; gap: 2px; } .quickstart { padding: 26px 20px 20px; } }
 .quickstart { display: flex; flex-direction: column; min-height: min(620px, 90vh); }
 .qs-progress { margin-top: auto; padding-top: 26px; }
+.brand-home { border: 0; background: none; padding: 4px 6px; text-align: left; color: var(--text); }
+.brand-home:hover { color: var(--accent); }
+
+/* ---------- footer & legal ---------- */
+.site-foot { max-width: 1640px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 64px) 40px; }
+.foot-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px 40px; }
+.foot-cols p { margin: 0 0 12px; color: var(--muted); max-width: 420px; }
+.foot-link, .foot-bar a { color: var(--text); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; border-bottom: 2px solid var(--text); padding-bottom: 2px; }
+.foot-link:hover, .foot-bar a:hover { color: var(--accent); border-color: var(--accent); }
+.foot-warn { margin: 36px 0 0; padding-top: 14px; border-top: 1px solid var(--line-3); font-size: 13px; color: var(--muted); }
+.foot-bar { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; margin-top: 18px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+.foot-bar .link { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--text); }
+.foot-bar a { font-size: 11px; border-bottom-width: 1px; }
+.legal { width: min(760px, 94vw); padding: 32px 40px 24px; }
+.legal h2 { font-size: clamp(30px, 4vw, 44px); line-height: .95; margin-bottom: 10px; }
+.legal section { border-top: 1px solid var(--line); padding: 12px 0 2px; }
+.legal h3 { margin: 0 0 6px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.legal p { margin: 0 0 10px; line-height: 1.55; }
+.legal a { color: var(--accent); }
+.proj-name { width: 100%; }

@@ -5,6 +5,7 @@ import { FILM_TEMPLATES, SERIES_TEMPLATES, createProject, demoProject, uid, type
 import { openProject } from './store'
 import { useT } from './i18n'
 import { Prefs } from './Prefs'
+import { Footer } from './Legal'
 
 export const LOGO = `${import.meta.env.BASE_URL}favicon.svg`
 import { SCHEMA, isStory, type Project } from './types'
@@ -132,8 +133,8 @@ export function Home() {
           <h2 className="section-title">{t('home.all')}</h2>
           {all.length ? <div className="proj-list">{all.map((p) => <Row key={p.id} p={p} />)}</div> : <p className="muted">{t('home.empty')}</p>}
         </section>
-        <p className="muted small privacy">{t('home.privacy')}</p>
       </main>
+      <Footer />
       {creating && <NewProject onClose={() => setCreating(false)} />}
       {msg && <div className="toast">{msg}</div>}
     </div>

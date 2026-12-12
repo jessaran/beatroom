@@ -114,7 +114,10 @@ La app queda en `https://<usuario>.github.io/<repositorio>/`. No hay que configu
 
 - Todo se guarda en IndexedDB del navegador (base `beatroom`), con autoguardado medio segundo después de cada cambio y al cerrar la pestaña. El indicador de la esquina inferior muestra «Guardando…», «Guardado» o «Error al guardar».
 - Los datos son de cada navegador y cada dirección: lo que hagas en `localhost` no aparece en la versión publicada, y borrar los datos del sitio en el navegador borra los proyectos. **Haz copias de seguridad.**
-- La app no hace ninguna petición de red con tus contenidos. No hay analítica ni fuentes externas.
+- La app no hace ninguna petición de red con tus contenidos. No hay analítica ni fuentes externas (Archivo y Kalam van incluidas en la build).
+- La versión publicada lleva una Content-Security-Policy (`vite.config.ts`) que impide cargar o enviar nada a otro dominio, y `referrer: no-referrer` para los enlaces externos.
+- Al primer clic, la app pide al navegador almacenamiento persistente (`navigator.storage.persist()`), para que no borre los proyectos si se queda sin espacio.
+- El aviso legal y de privacidad está en el pie de la portada (`src/Legal.tsx`).
 - El `.gitignore` excluye `*.beatroom.json` y `beatroom-backup-*.json` para que tus exportaciones no acaben en el repositorio por accidente.
 
 ### Formato de archivo
@@ -161,3 +164,7 @@ Todas con licencia MIT o Apache-2.0, sin servicios de pago:
 - El PDF sale del diálogo de impresión del navegador.
 - Las flechas no llevan texto.
 - Un contenedor arrastra lo que tiene dentro al moverlo; no hay pertenencia fija, así que si sacas una tarjeta del marco, deja de moverse con él.
+
+## Licencia
+
+MIT. Ver [LICENSE](LICENSE). © 2026 Jess Aran · [jessaran.com](https://jessaran.com)

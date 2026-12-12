@@ -2,6 +2,8 @@
   "name": "beatroom",
   "private": true,
   "version": "1.0.0",
+  "license": "MIT",
+  "author": "Jess Aran (https://jessaran.com)",
   "type": "module",
   "scripts": {
     "dev": "vite",
