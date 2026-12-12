@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Archive, Clapperboard, Copy, Download, Film, Pencil, Plus, Sparkles, Trash2, Tv, Upload } from 'lucide-react'
+import { Archive, Copy, Download, Film, Pencil, Plus, Sparkles, Trash2, Tv, Upload } from 'lucide-react'
 import { ImportError, deleteProject, exportBackup, exportProject, importProjects, listProjects, parseImport, saveProject } from './db'
 import { FILM_TEMPLATES, SERIES_TEMPLATES, createProject, demoProject, uid, type Template } from './model'
 import { openProject } from './store'
@@ -96,11 +96,12 @@ export function Home() {
   return (
     <div className="home">
       <header className="home-head">
-        <div className="brand"><Clapperboard size={22} /> Beat Room</div>
+        <div className="brand">Beat Room<i className="brand-dot" /></div>
         <Prefs />
       </header>
       <main className="home-main">
-        <p className="muted tagline">{t('home.tagline')}</p>
+        <h1 className="hero">Beat Room</h1>
+        <p className="tagline">{t('home.tagline')}</p>
         <div className="home-actions">
           <button className="btn primary" onClick={() => setCreating(true)}><Plus size={16} /> {t('home.new')}</button>
           <button className="btn" onClick={() => file.current?.click()}><Upload size={16} /> {t('home.import')}</button>

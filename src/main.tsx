@@ -1,6 +1,8 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@xyflow/react/dist/style.css'
+import '@fontsource-variable/archivo/wght.css'
+import '@fontsource/kalam/latin-400.css'
 import './styles.css'
 import { App } from './App'
 

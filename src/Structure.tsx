@@ -167,7 +167,7 @@ export function Structure() {
                     <line x1={px} x2={px} y1={ly + 4} y2={py - 18} stroke="var(--muted)" strokeOpacity=".7" />
                     <text x={bx + 10} y={ly - 36} fontSize="10.5" letterSpacing="1.5" fontWeight="600" fill="var(--accent)"
                       stroke="var(--panel)" strokeWidth="4" paintOrder="stroke">{kind}</text>
-                    <rect x={bx} y={ly - 28} width={w} height="32" rx="3" fill="var(--accent-soft)" />
+                    <rect x={bx} y={ly - 28} width={w} height="32" fill="var(--accent-soft)" />
                     <text x={bx + 10} y={ly - 6} fontSize="18" fontWeight="750" fill="var(--accent)">{title}</text>
                   </g>
                 )
